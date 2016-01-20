@@ -11,9 +11,10 @@ Still, please consider **issues #1 through #522 "quick and dirty"** – sometime
 
 We use these labels to tag GitHub Issues of VersionPress:
 
+
 ### Issue type
 
- - `bug`
+ - `bug` - yes, that
  - `feature` - something new in a release
  - `improvement` - an improvement of an existing feature
  - `task` - e.g. to write a documentation; rarer than the previous types
@@ -24,6 +25,13 @@ We use these labels to tag GitHub Issues of VersionPress:
 We generally use overv.io for priorities (cards placed higher have higher priority). `major` and `minor` labels can indicate how "serious" the issue is but we use them quite sparingly.
 
 There is also a yellow `significant` label whose purpose is to highlight issues that are significant enough to be mentioned in the release notes.
+
+
+### Sizes
+
+overv.io has a nice little feature to estimate how big the issue is (how difficult it is to implement) by using a t-shirt size analogy of L, M, S etc. Sizes are converted to GHI labels like `size:l`, `size:xs` etc.
+
+Sizes are *not* priorities. There might be a high-priority issue that is easy to implement.
 
 
 ### Workflows
