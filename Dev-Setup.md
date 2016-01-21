@@ -41,7 +41,8 @@ PhpStorm is the recommended IDE. Install these extensions:
 
 ### PhpStorm + the 'VersionPress' project
 
-The project in repo root is the main VersionPress project. Open it in PhpStorm and then:
+To generate project files run `gulp idea`. It creates two PhpStorm projects. One for the plugin itself (in `plugins/versionpress`), one for the frontend (in `frontend`).
+Open project at `plugins/versionpress` in PhpStorm and then:
 
 1. Enable WordPress supports (PhpStorm should prompt you automatically)
 2. Do **not** enter *WordPress installation path* in the popup dialog – just leave it empty and press OK
