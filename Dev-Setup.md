@@ -3,59 +3,59 @@
 
 ### System-wide tools / prerequisites
 
- 1. Git & GitHub - create a GitHub account if you don't have one already, enter your full name there and make sure your local Git config matches the name & email used there.
- 2. Install PHP & Apache, e.g. [WampServer 32bit](http://www.wampserver.com/en/) on Windows or a LAMP / MAMP stack on Linux / Mac OS X.
-   - VersionPress is compatible with PHP 5.3+ but we need 5.6+ for development because of some tools / libraries.
- 3. Install [Composer](https://getcomposer.org/).
- 4. Install [WP-CLI](http://wp-cli.org/)
-   - Can be [installed using Composer](https://github.com/wp-cli/wp-cli/wiki/Alternative-Install-Methods).
-   - DB commands expect `mysql` in PATH.
- 5. Install [Node.js](http://nodejs.org/).
-   - [Python 2.x](https://www.python.org/downloads/) is required to build some NPM modules.
-   - Install [Gulp](http://gulpjs.com/) globally.
+1. Git & GitHub - create a GitHub account if you don't have one already, enter your full name there and make sure your local Git config matches the name & email used there.
+2. Install PHP & Apache, e.g. [WampServer 32bit](http://www.wampserver.com/en/) on Windows or a LAMP / MAMP stack on Linux / Mac OS X.
+    - VersionPress is compatible with PHP 5.3+ but we need 5.6+ for development because of some tools / libraries.
+3. Install [Composer](https://getcomposer.org/).
+4. Install [WP-CLI](http://wp-cli.org/)
+    - Can be [installed using Composer](https://github.com/wp-cli/wp-cli/wiki/Alternative-Install-Methods).
+    - DB commands expect `mysql` in PATH.
+5. Install [Node.js](http://nodejs.org/).
+    - [Python 2.x](https://www.python.org/downloads/) is required to build some NPM modules.
+    - Install [Gulp](http://gulpjs.com/) globally.
 
 
 ### Project checkout
 
- 1. Clone [versionpress/versionpress](https://github.com/versionpress/versionpress)
- 2. Run `npm install` in it
- 3. Run `gulp init-dev`
+1. Clone [versionpress/versionpress](https://github.com/versionpress/versionpress)
+2. Run `npm install` in it
+3. Run `gulp init-dev`
 
 The repo contains two somewhat separate projects:
 
- - The WordPress plugin in `plugins/versionpress`
- - Its frontend (a JavaScript SPA) in `frontend`
+- The WordPress plugin in `plugins/versionpress`
+- Its frontend (a JavaScript SPA) in `frontend`
 
 
 ### PhpStorm setup
 
 PhpStorm is the recommended IDE. Install these extensions:
 
- - [EditorConfig](https://plugins.jetbrains.com/plugin/7294?pr=phpStorm) (essential!)
- - [NEON support](https://plugins.jetbrains.com/plugin/7060?pr=phpStorm)
- - [.ignore](https://plugins.jetbrains.com/search/index?pr=phpStorm&search=gitignore)
- - [NodeJS](https://plugins.jetbrains.com/plugin/6098?pr=phpStorm)
+- [EditorConfig](https://plugins.jetbrains.com/plugin/7294?pr=phpStorm) (essential!)
+- [NEON support](https://plugins.jetbrains.com/plugin/7060?pr=phpStorm)
+- [.ignore](https://plugins.jetbrains.com/search/index?pr=phpStorm&search=gitignore)
+- [NodeJS](https://plugins.jetbrains.com/plugin/6098?pr=phpStorm)
 
 
 ### PhpStorm + the 'VersionPress' project
 
 The project in repo root is the main VersionPress project. Open it in PhpStorm and then:
 
- 1. Enable WordPress supports (PhpStorm should prompt you automatically)
- 2. Do **not** enter *WordPress installation path* in the popup dialog – just leave it empty and press OK
- 3. Do **not** set WordPress code style which PhpStorm will prompt you to (just dismiss the notification). We use PSR-2.
- 4. Run *Composer* > *Init Composer*. This should automatically add Composer dependencies as PHP libraries in PhpStorm.
- 5. External dependencies (`PROJECT_ROOT/ext-libs`) need to be added manually. Go to *Settings > Languages & Frameworks > PHP* and add:
-   - `ext-libs/wordpress`
-   - `ext-libs/vendor/wp-cli`
+1. Enable WordPress supports (PhpStorm should prompt you automatically)
+2. Do **not** enter *WordPress installation path* in the popup dialog – just leave it empty and press OK
+3. Do **not** set WordPress code style which PhpStorm will prompt you to (just dismiss the notification). We use PSR-2.
+4. Run *Composer* > *Init Composer*. This should automatically add Composer dependencies as PHP libraries in PhpStorm.
+5. External dependencies (`PROJECT_ROOT/ext-libs`) need to be added manually. Go to *Settings > Languages & Frameworks > PHP* and add:
+    - `ext-libs/wordpress`
+    - `ext-libs/vendor/wp-cli`
 
 
 ### PhpStorm + the 'frontend' project
 
 Frontend is being developed as a separate, single-page application that talks to WordPress using the WP REST API. You'll only need to open this project if you do front-end development.
 
- 1. Open the project in PhpStorm
- 2. Answer "No" to *Compile TypeScript to JavaScript?* prompt
+1. Open the project in PhpStorm
+2. Answer "No" to *Compile TypeScript to JavaScript?* prompt
 
 Linting task is set up for the frontend project. Run `npm run lint` in the `frontend` directory.
 
@@ -66,10 +66,10 @@ Linting task is set up for the frontend project. Run `npm run lint` in the `fron
 
 We use `WpAutomation` class and its methods to script certain tasks like setting up a WordPress site, copying VersionPress there, etc. It could all be done manually but WpAutomation saves a lot of time so let's set it up first.
 
- 1. Make sure you have WP-CLI installed globally (see environment setup above).
- 2. In the `tests` directory, copy `test-config.sample.neon` into `test-config.neon` and update the values to match the local environment.
-	 - While we're not testing yet, WpAutomation depends on this file.
- 3. Use `WpAutomation` methods to do stuff you need. For example, this will set up a WordPress site and initialize VersionPress in it:
+1. Make sure you have WP-CLI installed globally (see environment setup above).
+2. In the `tests` directory, copy `test-config.sample.neon` into `test-config.neon` and update the values to match the local environment.
+    - While we're not testing yet, WpAutomation depends on this file.
+3. Use `WpAutomation` methods to do stuff you need. For example, this will set up a WordPress site and initialize VersionPress in it:
 
 ```
 $testConfig = TestConfig::createDefaultConfig();
@@ -93,22 +93,22 @@ Subsequent edits can be deployed to WordPress either using the `gulp test-deploy
 
 Create new deployment and set it up like this:
 
- - *Connection* tab:
-     - *Type* = Local or mounted folder
-     - *Folder* = c:\wamp\www\vp01\wp-content\plugins\versionpress
-     - *Web server root URL* = http://localhost/vp01/wp-content/plugins/versionpress (they named it wrong, this "root" URL should really be this nested one)
- - *Mappings* tab:
-     - Keep only single mapping - remove the rest. Then:
-     - *Local path* = `PROJ_DIR/plugins/versionpress/`
-     - *Deployment path on server* = `.`
-     - *Web path on server* = `/`
- - *Excluded Paths* tab:
-     - `tests` (except cases when scripts from tests/automation are wanted)
-     - `versionpress.iml`
-     - `.gitignore`
-     - `composer.json`
-     - `composer.lock`
-     - and possibly others, see the build script
+- *Connection* tab:
+    - *Type* = Local or mounted folder
+    - *Folder* = c:\wamp\www\vp01\wp-content\plugins\versionpress
+    - *Web server root URL* = http://localhost/vp01/wp-content/plugins/versionpress (they named it wrong, this "root" URL should really be this nested one)
+- *Mappings* tab:
+    - Keep only single mapping - remove the rest. Then:
+    - *Local path* = `PROJ_DIR/plugins/versionpress/`
+    - *Deployment path on server* = `.`
+    - *Web path on server* = `/`
+- *Excluded Paths* tab:
+    - `tests` (except cases when scripts from tests/automation are wanted)
+    - `versionpress.iml`
+    - `.gitignore`
+    - `composer.json`
+    - `composer.lock`
+    - and possibly others, see the build script
 
 
 
@@ -116,14 +116,14 @@ Create new deployment and set it up like this:
 
 For pure frontend development, it's more convenient to run it outside of the WordPress administration. To do that:
 
- 1. Edit `frontend/src/config.local.ts` and enter your local values
- 2. Find the `plugins/versionpress/vpconfig.neon` file inside the live WordPress / VersionPress installation and add this to it:
+1. Edit `frontend/src/config.local.ts` and enter your local values
+2. Find the `plugins/versionpress/vpconfig.neon` file inside the live WordPress / VersionPress installation and add this to it:
 
-	```
-	requireApiAuth: false
-	```
+    ```
+    requireApiAuth: false
+    ```
 
- 3. Run `npm run dev` in the `frontend` directory. This launches [webpack dev server](http://webpack.github.io/docs/webpack-dev-server.html) on the default URL http://localhost:8888. Changed files are automatically reflected in the browser.
+3. Run `npm run dev` in the `frontend` directory. This launches [webpack dev server](http://webpack.github.io/docs/webpack-dev-server.html) on the default URL http://localhost:8888. Changed files are automatically reflected in the browser.
 
 To deploy the JS app into the WordPress backend, you can use `gulp test-deploy` task in the project root.
 
@@ -132,10 +132,10 @@ To deploy the JS app into the WordPress backend, you can use `gulp test-deploy` 
 
 PhpStorm's [Zero-Configuration Debugging](https://www.jetbrains.com/phpstorm/help/zero-configuration-debugging.html) with Xdebug works well with this project. We need just some slight configuration because the project doesn't map directly to the site strucutre.
 
- 1. Make sure you have Xdebug installed and enabled on your webserver
- 2. Create a "server" in PHP > Servers, check "Use path mappings" and create these:
-     1. Under Project files, map `PROJ_DIR/plugins/versionpress` to `SITE_ROOT/wp-content/plugins/versionpress`
-     2. Under Include path, map `PROJ_DIR/ext-libs/wordpress` to `SITE_ROOT` (e.g., `/var/www/wordpress`)
+1. Make sure you have Xdebug installed and enabled on your webserver
+2. Create a "server" in PHP > Servers, check "Use path mappings" and create these:
+    1. Under Project files, map `PROJ_DIR/plugins/versionpress` to `SITE_ROOT/wp-content/plugins/versionpress`
+    2. Under Include path, map `PROJ_DIR/ext-libs/wordpress` to `SITE_ROOT` (e.g., `/var/www/wordpress`)
 
 That's it. Enable Xdebug in the browser, click "Start listening" in PhpStorm and rock on.
 
@@ -143,11 +143,11 @@ That's it. Enable Xdebug in the browser, click "Start listening" in PhpStorm and
 
 Some pieces of code run from the conosle (e.g., WP-CLI commands). Here is how to debug them:
 
- 1. Turn on Xdebug in `php.ini`
-   - Careful is you use WampServer: it uses different `php.ini` for the web server and for the command line; you need to update `C:\wamp\bin\php-xyz\php.ini`
- 2. Run `SET XDEBUG_CONFIG=idekey=xdebug` on Windows / `export XDEBUG_CONFIG="idekey=session_name"` on Linux / Mac
- 3. Start zero config debug in PhpStorm
- 4. Run the CLI command
+1. Turn on Xdebug in `php.ini`
+    - Careful is you use WampServer: it uses different `php.ini` for the web server and for the command line; you need to update `C:\wamp\bin\php-xyz\php.ini`
+2. Run `SET XDEBUG_CONFIG=idekey=xdebug` on Windows / `export XDEBUG_CONFIG="idekey=session_name"` on Linux / Mac
+3. Start zero config debug in PhpStorm
+4. Run the CLI command
 
 If PhpStorm doesn't understand that deployed WP-CLI script should map to a source WP-CLI script in your project (breakpoints are missed), just open the deployed `vp.php` or `vp-internal.php` files in PhpStorm and set breakpoints there. (Update this section is there is a better way.)
 
