@@ -99,7 +99,7 @@ Create new deployment and set it up like this:
      - *Web server root URL* = http://localhost/vp01/wp-content/plugins/versionpress (they named it wrong, this "root" URL should really be this nested one)
  - *Mappings* tab:
      - Keep only single mapping - remove the rest. Then:
-     - *Local path* = `PROJ_DIR/plugins/versionpress`
+     - *Local path* = `PROJ_DIR/plugins/versionpress/plugins/versionpress`
      - *Deployment path on server* = `.`
      - *Web path on server* = `/`
  - *Excluded Paths* tab:
