@@ -1,9 +1,7 @@
-## Dev environment setup
-
 VersionPress requires some initial setup if you want to hack on it, if only because the front-end is built in JavaScript / React and there's a Gulp build step until you can use the plugin inside a WordPress site. **Just cloning a repo into the `wp-content/plugins` folder will not work.** 
 
 
-### System-wide tools / prerequisites
+## System-wide tools / prerequisites
 
 1. Git & GitHub - create a GitHub account if you don't have one already, enter your full name there and make sure your local Git config matches the name & email used there.
 2. Until we have a Vagrant / Docker based workflow, install PHP & Apache locally, e.g., using [MAMP](https://www.mamp.info/en/) on Mac OS or [WampServer 32bit](http://www.wampserver.com/en/) on Windows.
@@ -17,25 +15,31 @@ VersionPress requires some initial setup if you want to hack on it, if only beca
     - Install [Gulp](http://gulpjs.com/) globally.
 
 
-### Project checkout
+## Project checkout
 
-1. Clone [versionpress/versionpress](https://github.com/versionpress/versionpress)
-2. Run `npm install` in it
+1. Clone [the repo](https://github.com/versionpress/versionpress) into some **project folder**, e.g., `/Users/you/Projects/versionpress`.
+    - This is NOT under `wp-content` of some WordPress installation. Test site lives separately and you'll set it up later.
+3. Run `npm install` in the project root.
 
-The repo contains two somewhat separate projects:
+This will download all sorts of dev dependencies and build the project. It contains two main parts:
 
-- The WordPress plugin in `plugins/versionpress`
-- Its frontend (a JavaScript SPA) in `frontend`
+- The **VersionPress core** in **`plugins/versionpress`**. This is mostly the PHP code implementing the core versioning functionality.
+- Its **frontend** in the **`frontend`** folder. The GUI is built as a JavaScript SPA and can run either inside the WordPress administration (which we currently do when we distribute VersionPress) or separately (e.g., for testing or inside some control panel in the future).
 
-## Development
+
+## IDE / editor setup
 
 PhpStorm is the recommended IDE. If you don't use PhpStorm, you can proceed to [Developing without PhpStorm](#developing-without-phpstorm).
 
 ### PhpStorm setup
 
+Required extensions:
+
+- [EditorConfig](https://plugins.jetbrains.com/plugin/7294?pr=phpStorm)
+
+
 Recommended extensions:
 
-- [EditorConfig](https://plugins.jetbrains.com/plugin/7294?pr=phpStorm) (essential!)
 - [NEON support](https://plugins.jetbrains.com/plugin/7060?pr=phpStorm)
 - [.ignore](https://plugins.jetbrains.com/search/index?pr=phpStorm&search=gitignore)
 - [NodeJS](https://plugins.jetbrains.com/plugin/6098?pr=phpStorm)
@@ -43,12 +47,13 @@ Recommended extensions:
 
 ### PhpStorm + the 'VersionPress' project
 
-To generate project files run `gulp idea`. It creates two PhpStorm projects. One for the plugin itself (in `plugins/versionpress`), one for the frontend (in `frontend`).
-Open project at `plugins/versionpress` in PhpStorm and then:
+To generate project files, run `gulp idea`. It creates two PhpStorm projects, one for the plugin itself (in `plugins/versionpress`) and one for the frontend (in `frontend`). This section focuses on the former.
+
+Open the project at `plugins/versionpress` (still in a *project folder*) and then:
 
 1. Enable WordPress supports (PhpStorm should prompt you automatically)
 2. Do **not** enter *WordPress installation path* in the popup dialog – just leave it empty and press OK
-3. Do **not** set WordPress code style which PhpStorm will prompt you to (just dismiss the notification). We use PSR-2.
+3. Do **not** set WordPress code style which PhpStorm will prompt you to (just dismiss the notification). We use [PSR-2](http://www.php-fig.org/psr/psr-2/).
 4. Run *Composer* > *Init Composer*. This should automatically add Composer dependencies as PHP libraries in PhpStorm.
 5. External dependencies (`PROJECT_ROOT/ext-libs`) need to be added manually. Go to *Settings > Languages & Frameworks > PHP* and add:
     - `ext-libs/wordpress`
@@ -57,7 +62,7 @@ Open project at `plugins/versionpress` in PhpStorm and then:
 
 ### PhpStorm + the 'frontend' project
 
-Frontend is being developed as a separate, single-page application that talks to WordPress using the WP REST API. You'll only need to open this project if you do front-end development.
+You'll only need to open this project if you do a frontend (GUI) development.
 
 1. Open the project in PhpStorm
 2. Answer "No" to *Compile TypeScript to JavaScript?* prompt
@@ -66,21 +71,24 @@ Linting task is set up for the frontend project. Run `npm run lint` in the `fron
 
 ### Developing without PhpStorm
 
+In the editor of your choice, please install [EditorConfig](http://editorconfig.org/) support.
+
 For the 'VersionPress' project:
 
 1. Open `plugins/versionpress` in your IDE / editor.
-2. Add `ext-libs` in include path (if your IDE supports it).
-3. Set code style to PSR-2 (if your IDE supports it).
+2. Add `ext-libs` in include path (if your IDE / editor supports it).
+3. Set the code style to PSR-2 (if your IDE / editor supports it).
 
-For the 'frontend' project just open `frontend` and start hacking :) See [Run frontend separately](#run-frontend-separately).
+For the 'frontend' project just open `frontend` and start hacking – it's a TypeScript + React app. See [Run frontend separately](#run-frontend-separately).
+
 
 ## Running & debugging
 
-To simply run VersionPress in your WP site, you can copy `plugins/versionpress` to `wp-content/plugins`. However, we recommend to setup whole site with `WpAutomation`.
+To simply run VersionPress in your WP site, you can copy `PROJECT_DIR/plugins/versionpress` to `YOUR_WP_SITE/wp-content/plugins`. However, for the full workflow where you'll be editing files and redeploying the project, we recommend setting up `WpAutomation`.
 
 ### WpAutomation setup
 
-We use `WpAutomation` class and its methods to script certain tasks like setting up a WordPress site, copying VersionPress there, etc. It could all be done manually but WpAutomation saves a lot of time so let's set it up first.
+We use the [`WpAutomation`](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/Automation/WpAutomation.php) class and its methods to script certain tasks like setting up a WordPress site, copying VersionPress there, etc. It could all be done manually but WpAutomation saves a lot of time so let's set it up.
 
 1. Make sure you have WP-CLI installed globally (see environment setup above).
 2. In the `tests` directory, copy `test-config.sample.neon` into `test-config.neon` and update the values to match the local environment.
@@ -96,7 +104,7 @@ $wpAutomation->copyVersionPressFiles();
 $wpAutomation->initializeVersionPress();
 ```
 
-**Tip**: There's a `WpAutomationRunnerSample` class which you can copy to `WpAutomationRunner.local.php`, rename the class and place the actual scripting code into the `runAutomation()` method. This can then be conveniently run as a PHPUnit test from within PhpStorm (right-click method name > Run).
+**Tip**: There's a `WpAutomationRunnerSample` class which you can copy to `WpAutomationRunner.local.php`, rename the class and place the actual scripting code into the `runAutomation()` method. This can then be conveniently run as a PHPUnit test from within PhpStorm (right-click method name and select *Run*).
 
 
 ### Run VersionPress
