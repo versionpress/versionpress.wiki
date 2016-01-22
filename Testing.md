@@ -1,4 +1,4 @@
-VersionPress has several categories of test
+VersionPress has several categories of tests:
  - unit tests:
    - `plugins/versionpress/tests/Unit`
  - integration tests:
