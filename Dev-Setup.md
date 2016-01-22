@@ -21,17 +21,19 @@ VersionPress requires some initial setup if you want to hack on it, if only beca
 
 1. Clone [versionpress/versionpress](https://github.com/versionpress/versionpress)
 2. Run `npm install` in it
-3. Run `gulp init-dev`
 
 The repo contains two somewhat separate projects:
 
 - The WordPress plugin in `plugins/versionpress`
 - Its frontend (a JavaScript SPA) in `frontend`
 
+## Development
+
+PhpStorm is the recommended IDE. If you don't use PhpStorm, you can proceed to [Developing without PhpStorm](#developing-without-phpstorm).
 
 ### PhpStorm setup
 
-PhpStorm is the recommended IDE. Install these extensions:
+Recommended extensions:
 
 - [EditorConfig](https://plugins.jetbrains.com/plugin/7294?pr=phpStorm) (essential!)
 - [NEON support](https://plugins.jetbrains.com/plugin/7060?pr=phpStorm)
@@ -62,6 +64,15 @@ Frontend is being developed as a separate, single-page application that talks to
 
 Linting task is set up for the frontend project. Run `npm run lint` in the `frontend` directory.
 
+### Developing without PhpStorm
+
+For the 'VersionPress' project:
+
+1. Open `plugins/versionpress` in your IDE / editor.
+2. Add `ext-libs` in include path (if your IDE supports it).
+3. Set code style to PSR-2 (if your IDE supports it).
+
+For the 'frontend' project just open `frontend` and start hacking :) See [Run frontend separately](#run-frontend-separately).
 
 ## Running & debugging
 
@@ -112,7 +123,6 @@ Create new deployment and set it up like this:
     - `composer.json`
     - `composer.lock`
     - and possibly others, see the build script
-
 
 
 ### Run frontend separately
