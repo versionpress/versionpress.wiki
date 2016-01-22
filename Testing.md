@@ -23,5 +23,5 @@ To run all tests just run `gulp run-tests` in `plugins/versionpress/tests`. The 
 
 Some of end-to-end tests can be done using Selenium or WP-CLI, you can configure it in `test-config.neon` in section `end2end-test-type`.
 
-**Tip:** The tests will create a WP site in given location if there isn't one.
+**Tip:** The tests will create a WP site in given location if there isn't one.    
 **Note:** The Selenium tests are not bullet-proof. They sometimes fail for unknown reasons. 
