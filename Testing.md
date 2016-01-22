@@ -12,14 +12,14 @@ VersionPress has several categories of tests:
 
 ## Configuration
 
-To be able to run tests you have to create a test config. You can copy the sample `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. There are some variables you have to set:
+To be able to run tests you have to create a test config. You can copy the sample from `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. There are some variables you have to set:
  - `selenium > firefox-binary` — path to your Firefox executable,
  - `common-site-config`,
  - `sites` — here you can specify a list of your test sites (or just simple alter the `vp01`). 
 
 ## Running tests
 
-To run all tests just run `gulp run-tests` in `plugins/versionpress/tests`. You can run `gulp` to display help. The gulp task downloads Selenium and runs phpunit.
+To run all tests just run `gulp run-tests` in `plugins/versionpress/tests`. The gulp task downloads Selenium and runs phpunit. You can run `gulp` to display help.
 
 Some of end-to-end tests can be done using Selenium or WP-CLI, you can configure it in `test-config.neon` in section `end2end-test-type`.
 
