@@ -25,3 +25,7 @@ Some of end-to-end tests can be done using Selenium or WP-CLI, you can configure
 
 **Tip:** The tests will create a WP site in given location if there isn't one.    
 **Note:** The Selenium tests are not bullet-proof. They sometimes fail for unknown reasons. 
+
+### Running tests from PhpStorm
+
+It is also possible to run the tests from PhpStorm. Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose Run.
