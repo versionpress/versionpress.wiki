@@ -28,4 +28,4 @@ Some of end-to-end tests can be done using Selenium or WP-CLI, you can configure
 
 ### Running tests from PhpStorm
 
-It is also possible to run the tests from PhpStorm. Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose Run.
+It is also possible to run the tests from PhpStorm. Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose Run. (For End2End tests with the Selenium worker, you need to start Selenium server manually.)
