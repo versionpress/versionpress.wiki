@@ -76,6 +76,8 @@ For the 'frontend' project just open `frontend` and start hacking :) See [Run fr
 
 ## Running & debugging
 
+To simply run VersionPress in your WP site, you can copy `plugins/versionpress` to `wp-content/plugins`. However, we recommend to setup whole site with `WpAutomation`.
+
 ### WpAutomation setup
 
 We use `WpAutomation` class and its methods to script certain tasks like setting up a WordPress site, copying VersionPress there, etc. It could all be done manually but WpAutomation saves a lot of time so let's set it up first.
@@ -101,7 +103,8 @@ $wpAutomation->initializeVersionPress();
 
 With WpAutomation in place, just run the web server and invoke the automation methods as above to set up the site and activate / initialize VersionPress there. This also takes care of building the frontend and deploying it to the VersionPress admin screens.
 
-Subsequent edits can be deployed to WordPress either using the `gulp test-deploy` task (slow but does exactly what the deployment does) or by setting up PhpStorm's deployment.
+Subsequent edits can be deployed to WordPress either using the `gulp test-deploy` task, copying `plugins/versionpress` in `wp-content/plugins` of your site or by setting up PhpStorm's deployment.
+
 
 #### PhpStorm's Deployment
 
@@ -123,6 +126,7 @@ Create new deployment and set it up like this:
     - `composer.json`
     - `composer.lock`
     - and possibly others, see the build script
+
 
 
 ### Run frontend separately
