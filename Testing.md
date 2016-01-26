@@ -1,14 +1,22 @@
-VersionPress has several categories of tests:
- - unit tests:
-   - `plugins/versionpress/tests/Unit`
- - integration tests:
-   - `plugins/versionpress/tests/StorageTests`
-   - `plugins/versionpress/tests/SynchronizerTests`
-   - `plugins/versionpress/tests/GitRepositoryTests`
- - end-to-end tests (done by Selenium or WP-CLI):
-   - `plugins/versionpress/tests/End2End`
-   - `plugins/versionpress/tests/Selenium`
-   - `plugins/versionpress/tests/Workflow`
+Tests are an large part of the project, both in terms of size (currently about 50% of the codebase) and importance. The test suite is evolving all the time but the basics are relatively stable so let's get to them.
+
+
+## Overview
+
+In the early days of VersionPress, we didn't have a good way to answer a simple question "does this thing work at all?". Before every release, we just tried to click as many buttons in the wp-admin as possible, manually check that the commits look alright and hope for the best. It just didn't scale.
+
+Sometime around 1.0, we decided to replace ourselves with **Selenium** and created what is now known as **end2end tests** ([repo link](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/End2End)). They are slow but very thorough – they execute WordPress actions and check that the Git commits are right and that the database is in sync with the repo. If these tests pass, it's almost certain that VersionPress tracks all actions properly.
+
+More recently, end2end tests were made more flexible to allow other type of "**workers**" beside Selenium, so for example now instead of clicking in the wp-admin, the tests can call **WP-CLI** commands to do the same actions. In the future, we will likely add a **REST API worker** as well.
+
+These end2end tests have the greatest value to us and are run before every release. Their downside is that they take quite a bit of time (5-15 minutes or even more on slower hardware) and are inconvenient to run during the standard dev workflow (we're working on a CI solution that would run these tests on every push to a feature branch).
+
+Which is why why have other types of tests as well:
+
+- **Unit tests** cover small units of code. A great example are [tests for IniSerializer](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/Unit/IniSerializerTest.php), basically describing our core storage format.
+- **Integration tests** like [StorageTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/StorageTests), [SynchronizerTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/SynchronizerTests) or [GitRepositoryTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/GitRepositoryTests). They touch external systems like the filesystem or the Git repo but are still relatively fast to execute and easy to set up.
+
+
 
 ## Configuration
 
