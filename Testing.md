@@ -1,44 +1,142 @@
-Tests are an large part of the project, both in terms of size (currently about 50% of the codebase) and importance. The test suite is evolving all the time but the basics are relatively stable so let's get to them.
+Tests are a large part of the project, both in terms of size (currently about 50% of the codebase) and importance. The test suite is evolving all the time but the basics are relatively stable so let's look at them.
 
 
 ## Overview
 
-In the early days of VersionPress, we didn't have a good way to answer a simple question "does this thing work at all?". Before every release, we just tried to click as many buttons in the wp-admin as possible, manually check that the commits look alright and hope for the best. It just didn't scale.
+In the early days of VersionPress, we didn't have a good way to answer a simple question "does it work at all?". Before every release, we just tried to click as many buttons in the wp-admin as possible and manually checked that the commits look right. It just didn't scale.
 
-Sometime around 1.0, we decided to replace ourselves with **Selenium** and created what is now known as **end2end tests** ([repo link](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/End2End)). They are slow but very thorough – they execute WordPress actions and check that the Git commits are right and that the database is in sync with the repo. If these tests pass, it's almost certain that VersionPress tracks all actions properly.
+Sometime around 1.0, we decided to replace ourselves with **Selenium** and created what is now known as **end2end tests** ([repo link](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/End2End)). They are slow but very thorough – they execute WordPress actions and check that the Git commits are right and that the database is in sync with the repo. If these tests pass, we're pretty sure VersionPress does its work.
 
-More recently, end2end tests were made more flexible to allow other type of "**workers**" beside Selenium, so for example now instead of clicking in the wp-admin, the tests can call **WP-CLI** commands to do the same actions. In the future, we will likely add a **REST API worker** as well.
+More recently, end2end tests were made more flexible to allow other type of **"workers"** beside Selenium, so for example now instead of clicking in the wp-admin, the tests can call **WP-CLI** commands to do the same actions. In the future, we will likely add **REST API workers** as well.
 
-These end2end tests have the greatest value to us and are run before every release. Their downside is that they take quite a bit of time (5-15 minutes or even more on slower hardware) and are inconvenient to run during the standard dev workflow (we're working on a CI solution that would run these tests on every push to a feature branch).
+These end2end tests have the greatest value to us and are run before every release. At the same time, they have two downsides:
+
+1. They are **slow** and can easily take 5-15 minutes, depending on hardware.
+2. Some **setup is required** and for example Selenium is quite brittle when it comes to compatible versions of Firefox etc. (see below)
 
 Which is why why have other types of tests as well:
 
-- **Unit tests** cover small units of code. A great example are [tests for IniSerializer](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/Unit/IniSerializerTest.php), basically describing our core storage format.
-- **Integration tests** like [StorageTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/StorageTests), [SynchronizerTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/SynchronizerTests) or [GitRepositoryTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/GitRepositoryTests). They touch external systems like the filesystem or the Git repo but are still relatively fast to execute and easy to set up.
+- **Unit tests** cover small units of code. A great example are [tests for IniSerializer](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/Unit/IniSerializerTest.php), basically describing our core storage format. If there's a bug report, we create a unit test for it first and fix it second.
+- **Integration tests** like [StorageTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/StorageTests), [SynchronizerTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/SynchronizerTests) or [GitRepositoryTests](https://github.com/versionpress/versionpress/tree/master/plugins/versionpress/tests/GitRepositoryTests). They touch external systems like the filesystem or the Git repo and are not as fast as unit tests but still much faster than full end2end tests.
+
+We're currently working on a **CI solution** with the goal to run the slow but thorough end2end tests after every push to a feature branch on GitHub. It's not ready yet though so a local setup is required to run the tests. 
 
 
+## Setup
 
-## Configuration
+To be able to run the tests you have to create a **test config file**. You can copy a sample from `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. Update these values to match your local environment:
 
-To be able to run tests you have to create a test config. You can copy the sample from `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. There are some variables you have to set:
- - `selenium > firefox-binary` — path to your Firefox executable (version 34 works),
+ - `selenium` > `firefox-binary` — path to your Firefox executable (see notes on Selenium below),
  - `common-site-config`,
  - `sites` — here you can specify a list of your test sites (or just simple alter the `vp01`). 
 
-#### For Windows users
+The test config file is generally very important as our WpAutomation [depends on it](https://github.com/versionpress/versionpress/wiki/Dev-Setup#wpautomation-setup) and the tests use it to couldn't automate WordPress installation to run tests in it.
 
-Download Firefox Portable and set `firefox-binary` to `C:/Path/To/FirefoxPortable/App/Firefox/firefox.exe`.
-Path to your site will be something like `C:/wamp/www/vp01`.
+> <small>More detailed setup instructions follow, if you just want to run the tests skip to [Running tests](#running-tests).</small>
+
+### Selenium setup
+
+Selenium Server is downloaded automatically by the test runner script (`tests/gulpfile.js`) but still requires some local env setup because:
+
+1. It requires **Java**. Make sure you have it installed and in your PATH.
+2. Compatibility with Firefox is unfortunately quite tricky. Here is a compatibility table:
+
+| Selenium version | Firefox version | Firefox versions that won't work |
+| --- | --- |
+| 2.42.2 | 31 | 32+ |
+| 2.44.0 | 31, 34 | 36 |
+| 2.48.2 | 39 | ? |
+| 2.50.1 | ? | ? |
+
+The current version of Selenium used can be found in the [`tests/gulpfile.js`](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/gulpfile.js) - search for the `seleniumVersion` variable. To set up a matching version of Firefox for it:
+
+- On a **Mac**, download Firefox in a matching version and put it somewhere. The path to this Firefox can then be put into `test-config.neon` like this:
+
+        firefox-binary: /Users/johndoe/Path/To/Firefox.app/Contents/MacOS/firefox
+        
+- On Windows, it's best to use [Firefox Portable](http://portableapps.com/apps/internet/firefox_portable). To run it side-by-side with system Firefox, copy `FirefoxPortable.ini` from `Other/Sources` into the root and change `AllowMultipleInstances` to true.
+
+On both systems, Selenium will always create a new Firefox profile so you don't need to worry that it will mess up with your default profile.
+
+
+### Windows users
+
+The test config sample is "Mac-first" so here's an example of what parts of the config might look like on Windows. Note the forward slashes.
+
+
+```
+selenium:
+    firefox-binary: C:/Path/To/FirefoxPortable/App/Firefox/firefox.exe
+
+...
+
+sites:
+
+    vp01:
+        host: localhost
+        db:
+            host: localhost
+            dbname: vp01
+            user: vp01
+            password: vp01
+        wp-site:
+            path: C:/wamp/www/vp01
+            url: http://localhost/vp01
+            title: "VP Test @ WampServer"
+```
+
+Other than different paths, all should be pretty much the same as on Mac.
+
+
+### Vagrant
+
+The test config sample contains a couple of [Vagrant](https://www.vagrantup.com/) configs that allow us to execute the whole test suite against various versions of PHP, Git etc. We do not use it much so feel free to skip this section, however, technically, here's the description of how to get it work. 
+
+> **Why we don't run Vagrant tests often:** because they are *very slow*. They run the already slow end2end tests on virtual machines and interact with them via WP-CLI commands tunneled through SSH which, on Windows, is another emulated layer; you get the idea. We plan to replace this with cloud-hosted Docker machines with preset PHP / Git configurations which should be *much* faster.
+
+Here's how to set up and run Vagrant tests:
+
+1.  Install [VirtualBox](https://www.virtualbox.org/ "https://www.virtualbox.org/")
+2.  Install [Vagrant](https://www.vagrantup.com/ "https://www.vagrantup.com/")
+3.  Install [vagrant-hostupdater](https://github.com/cogitatio/vagrant-hostsupdater "https://github.com/cogitatio/vagrant-hostsupdater") - automatically updates the `hosts` file so that domains like `vagrant-php53.local` work
+4.  Make sure `ssh` is in PATH (on Windows, add Git's `bin` directory to PATH)
+5.  Run the console as an admin
+6.  Go to `versionpress/tests/vagrant`
+7.  Run `vagrant up`
+    *   This by default runs the `wordpress-php53` config. If you want another one run e.g. `vagrant up wordpress-php55`
+8.  Create file `tests/wp-cli.local.yml` - you can copy it from `wp-cli.local.sample.yml` or [this one](https://github.com/xwp/wp-cli-ssh/blob/master/wp-cli.sample.yml)
+9.  In the `test-config.neon` file, use one of the Vagrant sites as the `test-site`.
+10.  In the `tests` folder, run `gulp run-tests`.
+11.  After you're done, run `vagrant halt`.
+
+**Vagrant troubleshooting:**
+
+Sometimes, the web server cannot see the WordPress installation - it just shows the default Apache page "It works". In such case, try to run `vagrant provision` or `vagrant halt` followed by `vagrant up`.
+
+
 
 ## Running tests
 
-To run all tests just run `gulp run-tests` in `plugins/versionpress/tests`. The gulp task downloads Selenium and runs phpunit. You can run `gulp` to display help.
+Tests are run by PHPUnit which is automatically downloaded via Composer if you follow the [Dev-Setup steps](./Dev-Setup) (there's no need to have PHPUnit installed globally).
 
-Some of end-to-end tests can be done using Selenium or WP-CLI, you can configure it in `test-config.neon` in section `end2end-test-type`.
+To run **all tests**:
 
-**Tip:** The tests will create a WP site in given location if there isn't one.    
-**Note:** The Selenium tests are not bullet-proof. They sometimes fail for unknown reasons. 
+1. Go to the `PROJ_DIR/plugins/versionpress/tests` directory.
+2. Run `gulp run-tests`.
 
-### Running tests from PhpStorm
+The gulp task downloads Selenium Server, starts it and runs all the tests.
 
-It is also possible to run the tests from PhpStorm. Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose Run. (For End2End tests with the Selenium worker, you need to start Selenium server manually.)
+> :toilet: If you can't get Selenium working, change the `end2end-test-type` in test-config from `selenium` to `wp-cli`. WP-CLI tests are less thorough and don't cover as much as full-fledged Selenium tests but are faster to run and generally much less troublesome to set up.
+
+To **customize** what tests run, you can either edit the `phpunit.xml` file in the `tests` folder or use other method to run the tests, e.g., PhpStorm.
+
+
+### Run tests from PhpStorm
+
+This is especially useful:
+
+1. For **unit tests**
+2. If you want to **debug** some test
+3. If you want to run a **specific end2end test**, e.g., `PostsTest`.
+
+Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose *Run*. (For End2End tests with Selenium worker, you need to start the Selenium server manually first.)
