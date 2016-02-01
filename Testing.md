@@ -21,9 +21,14 @@ Which is why why have other types of tests as well:
 ## Configuration
 
 To be able to run tests you have to create a test config. You can copy the sample from `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. There are some variables you have to set:
- - `selenium > firefox-binary` — path to your Firefox executable,
+ - `selenium > firefox-binary` — path to your Firefox executable (version 34 works),
  - `common-site-config`,
  - `sites` — here you can specify a list of your test sites (or just simple alter the `vp01`). 
+
+#### For Windows users
+
+Download Firefox Portable and set `firefox-binary` to `C:/Path/To/FirefoxPortable/App/Firefox/firefox.exe`.
+Path to your site will be something like `C:/wamp/www/vp01`.
 
 ## Running tests
 
