@@ -122,7 +122,8 @@ Tests are run by PHPUnit which is automatically downloaded via Composer if you f
 To run **all tests**:
 
 1. Go to the `PROJ_DIR/plugins/versionpress/tests` directory.
-2. Run `gulp run-tests`.
+2. Make sure the `test-config.neon` file is ready
+3. Run `gulp run-tests [--force-setup]`.
 
 The gulp task downloads Selenium Server, starts it and runs all the tests.
 
@@ -140,3 +141,30 @@ This is especially useful:
 3. If you want to run a **specific end2end test**, e.g., `PostsTest`.
 
 Just right-click on desired directory / class (`tests` for all, `tests/Unit` for unit tests etc.) and choose *Run*. (For End2End tests with Selenium worker, you need to start the Selenium server manually first.)
+
+
+### Logging
+
+The gulp script is set-up to log the results into these locations:
+
+- The console
+- phpunit-log.*format*.txt, for example, `phpunit-log.tap.txt`, `phpunit-log.testdox.txt` and possibly others. They are in the `tests` folder. 
+
+
+## Writing tests
+
+Just a couple of hints / conventions:
+
+- **Tests should be part of a feature**. Algorithmic code like parsing something MUST have unit tests. For larger features we might write end2end tests afterwards, after the feature stabilizes a bit. In such case, there's a new issue for it.
+- Test classes end with `Test`, not `Tests`. This is so that PHPUnit can automatically find tests classes.
+- For **test method names**, we use convention no. 4 from [this article](https://dzone.com/articles/7-popular-unit-test-naming). See also [generating agile documentation](https://phpunit.de/manual/current/en/other-uses-for-tests.html#other-uses-for-tests.agile-documentation).
+    - We prefer marking tests with the `@test` annotation, not via the `testXyz` prefix.
+
+
+## Resources
+
+Random collection of possibly useful resources:
+
+
+- [Automated Testing in WordPress presentation](http://www.slideshare.net/ptahdunbar/automated-testing-in-wordpress-really), interesting from slide 80 above
+- http://wptest.io/
