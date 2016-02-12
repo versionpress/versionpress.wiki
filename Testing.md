@@ -42,7 +42,7 @@ Selenium Server is downloaded automatically by the test runner script (`tests/gu
 2. Compatibility with Firefox is unfortunately quite tricky. Here is a compatibility table:
 
 | Selenium version | Firefox version | Firefox versions that won't work |
-| --- | --- |
+| --- | --- | ---- |
 | 2.42.2 | 31 | 32+ |
 | 2.44.0 | 31, 34 | 36 |
 | 2.48.2 | 39 | ? |
