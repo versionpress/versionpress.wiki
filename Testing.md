@@ -39,22 +39,15 @@ The test config file is generally very important as our WpAutomation [depends on
 Selenium Server is downloaded automatically by the test runner script (`tests/gulpfile.js`) but still requires some local env setup because:
 
 1. It requires **Java**. Make sure you have it installed and in your PATH.
-2. Compatibility with Firefox is unfortunately quite tricky. Here is a compatibility table:
+2. Compatibility with Firefox is unfortunately quite tricky. Currently, with Selenium Server 2.47.1 ([see](https://github.com/versionpress/versionpress/blob/ddde14c44752ba678d6db7dde575bd92c1305dda/plugins/versionpress/tests/gulpfile.js#L46)), Firefox 34 works. If we ever upgrade, you'll need to find out which version works :)
 
-| Selenium version | Firefox version | Firefox versions that won't work |
-| --- | --- | ---- |
-| 2.42.2 | 31 | 32+ |
-| 2.44.0 | 31, 34 | 36 |
-| 2.48.2 | 39 | ? |
-| 2.50.1 | ? | ? |
-
-The current version of Selenium used can be found in the [`tests/gulpfile.js`](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/gulpfile.js) - search for the `seleniumVersion` variable. To set up a matching version of Firefox for it:
+To set up a matching version of Firefox:
 
 - On a **Mac**, download Firefox in a matching version and put it somewhere. The path to this Firefox can then be put into `test-config.neon` like this:
 
         firefox-binary: /Users/johndoe/Path/To/Firefox.app/Contents/MacOS/firefox
         
-- On Windows, it's best to use [Firefox Portable](http://portableapps.com/apps/internet/firefox_portable). To run it side-by-side with system Firefox, copy `FirefoxPortable.ini` from `Other/Sources` into the root and change `AllowMultipleInstances` to true.
+- On **Windows**, it's best to use [Firefox Portable](http://portableapps.com/apps/internet/firefox_portable). To run it side-by-side with system Firefox, copy `FirefoxPortable.ini` from `Other/Sources` into the root and change `AllowMultipleInstances` to true.
 
 On both systems, Selenium will always create a new Firefox profile so you don't need to worry that it will mess up with your default profile.
 
