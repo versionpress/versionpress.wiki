@@ -59,7 +59,7 @@ The test config sample is "Mac-first" so here's an example of what parts of the 
 
 ```
 selenium:
-    firefox-binary: C:/Path/To/FirefoxPortable/App/Firefox/firefox.exe
+    firefox-binary: /Users/johndoe/Path/To/Firefox.app/Contents/MacOS/firefox
 
 ...
 
@@ -73,9 +73,9 @@ sites:
             user: vp01
             password: vp01
         wp-site:
-            path: C:/wamp/www/vp01
+            path: /Users/johndoe/Sites/vp01
             url: http://localhost/vp01
-            title: "VP Test @ WampServer"
+            title: "VP Test @ WordPress"
 ```
 
 Other than different paths, all should be pretty much the same as on Mac.
