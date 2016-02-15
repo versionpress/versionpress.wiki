@@ -1,4 +1,4 @@
-VersionPress requires some initial setup if you want to hack on it, if only because the front-end is built in JavaScript / React and there's a Gulp build step until you can use the plugin inside a WordPress site. **Just cloning a repo into the `wp-content/plugins` folder will not work.** 
+This page is about getting your local environment ready for VersionPress **development**. The setup is more like a standard software project than a simple WordPress plugin because VersionPress isn't :) **Just cloning a repo into the `wp-content/plugins` folder will not work.** 
 
 
 ## System-wide tools / prerequisites
