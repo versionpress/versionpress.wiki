@@ -1,11 +1,13 @@
-This page is about getting your local environment ready for VersionPress **development**. The setup is more like a standard software project than a simple WordPress plugin because VersionPress isn't :) **Just cloning a repo into the `wp-content/plugins` folder will not work.** 
+This page is about getting your local environment ready for VersionPress **development**. The setup is more like a standard software project because there are external dependencies, we require a build step etc.
+
+**Just cloning a repo into the `wp-content/plugins` folder will not work.** 
 
 
 ## System-wide tools / prerequisites
 
-1. Git & GitHub - create a GitHub account if you don't have one already, enter your full name there and make sure your local Git config matches the name & email used there.
-2. Until we have a Vagrant / Docker based workflow, install PHP & Apache locally, e.g., using [MAMP](https://www.mamp.info/en/) on Mac OS or [WampServer 32bit](http://www.wampserver.com/en/) on Windows.
-    - VersionPress is compatible with PHP 5.3+ but we need **5.6+** for development because of some tools / libraries.
+1. [Git](http://git-scm.com/), obviously :)
+2. Until we have a Vagrant / Docker based workflow, install PHP & Apache locally, e.g., using [MAMP](https://www.mamp.info/en/) on Mac or [WampServer 32bit](http://www.wampserver.com/en/) on Windows.
+    - PHP **5.6+** is required for development (5.3+ is enough in runtime; the difference is some development-time tools and libraries).
 3. Install [Composer](https://getcomposer.org/).
 4. Install [WP-CLI](http://wp-cli.org/)
     - Can be [installed using Composer](https://github.com/wp-cli/wp-cli/wiki/Alternative-Install-Methods).
