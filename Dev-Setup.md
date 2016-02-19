@@ -66,8 +66,9 @@ Open the project at `plugins/versionpress` (still in a *project folder*) and the
 
 You'll only need to open this project if you do a frontend (GUI) development.
 
-1. Open the project in PhpStorm
-2. Answer "No" to *Compile TypeScript to JavaScript?* prompt
+1. Run `gulp idea` if you haven't done that already. This will create PhpStorm project files.
+2. Open the `frontend` project in PhpStorm.
+3. Answer "No" to *Compile TypeScript to JavaScript?* prompt.
 
 Linting task is set up for the frontend project. Run `npm run lint` in the `frontend` directory.
 
