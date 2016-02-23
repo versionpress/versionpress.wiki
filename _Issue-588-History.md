@@ -2,15 +2,21 @@ History of load test results ([#588 comment](https://github.com/versionpress/ver
 
 ---
 
-Batch implementation seems to be not doable without spending plenty of time. I've implemented merge driver in `bash` and also in `php`. Both implementations have some pros and cons:
+**Batch implementation (\*.bat)** on Windows seems to be not doable without spending plenty of time. I've implemented merge driver in `bash` and also in `php`. Both implementations have some pros and cons:
 
-**Php implementation**
-- Php implementation can be run on both Windows as well as Linux using same implementation.
+**PHP implementation:**
+
+- PHP implementation can be run on both Windows as well as Linux using same implementation.
 - dependant on path to php binary path, which is correctly stated only in `PHP_BINARY` available from php 5.4+ (see #726 )
 
+
 **Bash implementation**
+
 - No need for external binary
 - Only on Linux
+
+
+## Load tests
 
 Before sticking to one or another, I've made some load tests. The load test itself consists of this scenario:
 
@@ -19,40 +25,46 @@ Before sticking to one or another, I've made some load tests. The load test itse
 3. switch back to `master`, update files and commit them
 4. merge `branch` into `master`
 
-Firstly I've run this scenario without custom merge driver on 100 and 1000 files. On Windows only `php` implementation was run.
+In the tables below, there are a couple of drivers tested:
 
-**Linux**
+- **No driver**: just pure Git.
+- **"Full implementation" driver**: what we have in the repo, fully working driver resolving date conflicts
+- **"Dummy implementation" driver**: the driver still exists but just delegates to built-in Git driver without any custom logic. For example, this is how the dummy impl looks like in PHP:
 
- Merge without custom driver on Linux | 0.29 Sec |
- --- | ---
 
-Following table shows results comparing both custom merge driver implementations.
+```
+<?php
 
-100 files on Linux | Php driver | Bash driver |
---- | --- | ---
-Driver full implemenation | 3.2 Sec | 2.4 Sec |
+$O = $argv[1];
+$A = $argv[2];
+$B = $argv[3];
 
-1000 files on Linux | Php driver | Bash driver |
---- | --- | ---
-Driver full implemenation | 26.5 Sec | 18.65 Sec |
-Driver dummy implemenation * | 25.3 Sec | 7.1 Sec |
+$mergeCommand = 'git merge-file -L mine -L base -L theirs ' . $A . ' ' . $O . ' ' . $B;
 
-\* dummy implementation only passes original merge command to underlying `git merge-file` without any custom logic.
+exec($mergeCommand, $dummy, $mergeExitCode);
+exit ($mergeExitCode);
 
-**Windows**
+```
 
-Merge without custom driver on Windows | ? Sec |
- --- | ---
 
-100 files on Windows | Php driver | Bash driver |
---- | --- | ---
-Driver full implemenation | 12.1 Sec | x |
+### Linux / Mac OS X
 
-1000 files on Windows | Php driver | Bash driver |
---- | --- | ---
-Driver full implemenation | 109.4 Sec | x |
-Driver dummy implemenation | ? Sec | x |
+Linux / Mac OS X | No driver | PHP driver | Bash driver |
+--- | --- | --- | ---
+1000 files, full driver impl |  0.29 s (?) | 26.5 s | 18.65 s |
+1000 files, dummy driver impl |  0.29 s (?) | 25.3 s | 7.1 s |
+100 files, full driver impl |  :boom: | 3.2 s | 2.4 s |
+100 files, dummy driver impl |  :boom: |  :boom: |  :boom: |
+
+
+### Windows
+
+Windows | No driver | PHP driver | Bash driver |
+--- | --- | --- | ---
+1000 files, full driver impl |  9.5 s | 109.4 s |  :x: |
+1000 files, dummy driver impl |  9.5 s | 108.9 s |  :x: |
+100 files, full driver impl |  2.6 s | 12.1 s |  :x: |
+100 files, dummy driver impl |  2.6 s |  11.5 s |   :x: |
+
 
 From the results I assume that merging using custom merge driver has linear time complexity. `php` implementation seems to be remarkably slower only on Windows environment, so I think we can use it in VersionPress.
-
-TODO : get missing numbers from @borekb :)
