@@ -96,6 +96,7 @@ We use the [`WpAutomation`](https://github.com/versionpress/versionpress/blob/ma
 1. Make sure you have WP-CLI installed globally (see [environment setup](#system-wide-tools--prerequisites) above).
 2. In the `tests` directory, copy `test-config.sample.neon` into `test-config.neon` and update the values to match the local environment.
     - While we're not testing yet, WpAutomation depends on this file.
+    - Windows users, here's a [sample configuration](https://github.com/versionpress/versionpress/wiki/Testing#windows-users) for you.
 3. Use `WpAutomation` methods to do stuff you need. For example, this will set up a WordPress site and initialize VersionPress in it:
 
 ```
