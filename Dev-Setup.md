@@ -42,7 +42,6 @@ Required extensions:
 
 Recommended extensions:
 
-- [NEON support](https://plugins.jetbrains.com/plugin/7060?pr=phpStorm)
 - [.ignore](https://plugins.jetbrains.com/search/index?pr=phpStorm&search=gitignore)
 - [NodeJS](https://plugins.jetbrains.com/plugin/6098?pr=phpStorm)
 
@@ -94,7 +93,7 @@ To simply run VersionPress in your WP site, you can copy `PROJECT_DIR/plugins/ve
 We use the [`WpAutomation`](https://github.com/versionpress/versionpress/blob/master/plugins/versionpress/tests/Automation/WpAutomation.php) class and its methods to script certain tasks like setting up a WordPress site, copying VersionPress there, etc. It could all be done manually but WpAutomation saves a lot of time so let's set it up.
 
 1. Make sure you have WP-CLI installed globally (see [environment setup](#system-wide-tools--prerequisites) above).
-3. In the `tests` directory (`PROJECT_DIR/plugins/versionpress/tests`), copy `test-config.sample.neon` into `test-config.neon` and update the values to match your local environment.
+3. In the `tests` directory (`PROJECT_DIR/plugins/versionpress/tests`), copy `test-config.sample.yml` into `test-config.yml` and update the values to match your local environment.
     - WpAutomation doesn't create a database, it should already exist. For example, the sample file uses dbname, user and password `vp01` so you should create this beforehand (or configure any values that fit your local environment).
     - The web and DB server must both be up and running.
     - Windows users, here's a [sample configuration](https://github.com/versionpress/versionpress/wiki/Testing#windows-users) for you.
@@ -147,7 +146,7 @@ Create new deployment and set it up like this:
 For pure frontend development, it's more convenient to run it outside of the WordPress administration. To do that:
 
 1. Edit `frontend/src/config.local.ts` and enter your local values
-2. Find the `plugins/versionpress/vpconfig.neon` file inside the live WordPress / VersionPress installation and add this to it:
+2. Find the `plugins/versionpress/vpconfig.yml` file inside the live WordPress / VersionPress installation and add this to it:
 
     ```
     requireApiAuth: false

@@ -24,7 +24,7 @@ We're currently working on a **CI solution** with the goal to run the slow but t
 
 ## Setup
 
-To be able to run the tests you have to create a **test config file**. You can copy a sample from `plugins/versionpress/tests/test-config.sample.neon` to `test-config.neon` in the same directory. Update these values to match your local environment:
+To be able to run the tests you have to create a **test config file**. You can copy a sample from `plugins/versionpress/tests/test-config.sample.yml` to `test-config.yml` in the same directory. Update these values to match your local environment:
 
  - `selenium` > `firefox-binary` — path to your Firefox executable (see notes on Selenium below),
  - `common-site-config`,
@@ -43,7 +43,7 @@ Selenium Server is downloaded automatically by the test runner script (`tests/gu
 
 To set up a matching version of Firefox:
 
-- On a **Mac**, download Firefox in a matching version and put it somewhere. The path to this Firefox can then be put into `test-config.neon` like this:
+- On a **Mac**, download Firefox in a matching version and put it somewhere. The path to this Firefox can then be put into `test-config.yml` like this:
 
         firefox-binary: /Users/johndoe/Path/To/Firefox.app/Contents/MacOS/firefox
         
@@ -98,7 +98,7 @@ Here's how to set up and run Vagrant tests:
 7.  Run `vagrant up`
     *   This by default runs the `wordpress-php53` config. If you want another one run e.g. `vagrant up wordpress-php55`
 8.  Create file `tests/wp-cli.local.yml` - you can copy it from `wp-cli.local.sample.yml` or [this one](https://github.com/xwp/wp-cli-ssh/blob/master/wp-cli.sample.yml)
-9.  In the `test-config.neon` file, use one of the Vagrant sites as the `test-site`.
+9.  In the `test-config.yml` file, use one of the Vagrant sites as the `test-site`.
 10.  In the `tests` folder, run `gulp run-tests`.
 11.  After you're done, run `vagrant halt`.
 
@@ -115,7 +115,7 @@ Tests are run by PHPUnit which is automatically downloaded via Composer if you f
 To run **all tests**:
 
 1. Go to the `PROJ_DIR/plugins/versionpress/tests` directory.
-2. Make sure the `test-config.neon` file is ready
+2. Make sure the `test-config.yml` file is ready
 3. Run `gulp run-tests [--force-setup]`.
 
 The gulp task downloads Selenium Server, starts it and runs all the tests.
