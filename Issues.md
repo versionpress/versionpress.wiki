@@ -1,10 +1,12 @@
 ## Imported issues 1..522
 
-Previously, we used JIRA and a Czech language to track the project (*bad* decision in retrospect :) ), with the earliest issues not even up to the common standards as we were a team of two and discussed many things face to face.
+In the early days, we used JIRA and the Czech language to track the project (*bad* decision in retrospect :sweat_smile:), with the earliest issues not even up to the common standards as we were a team of two and discussed many things face to face.
 
-In October 2015, we decided to move to GitHub and take the project history with us, both in the repo (no "initial commit" containing tens of thousands lines of code as some other projects do) and the issues. The issues were sort of a burden as we needed to write a migration script, fight the GitHub API limitations (e.g., dates cannot be set properly) and eventually translate the issues to English. But there's valuable information in there so didn't want to throw that part of the project history out of the window. 
+In October 2015, we decided to move to GitHub and take the project **history** with us, both on the repo level (no "initial commit" with thousands of lines of code) and the issues. The issues were not fun as we needed to write a migration script, fight the GitHub API limitations (e.g., dates cannot be set properly) and eventually translate the issues to English. But there's valuable information in there so we didn't want to throw that part of the project history away.
 
-Still, please consider **issues #1 through #522 "quick and dirty"** – sometimes, the translation is quite poor, the issues may not explain everything in detail etc.
+Still, please consider **issues #1 through #522 "quick and dirty"** – the translation may be poor, the issues may not explain everything in detail, etc.
+
+For newer issues, we try to make them useful and high-quality; they are one of our key artifacts.
 
 
 ## Labels
