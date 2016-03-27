@@ -1,1 +1,0 @@
-Moved to [**Dev-Setup.md**](https://github.com/versionpress/versionpress/blob/master/docs/Dev-Setup.md), see [#766](https://github.com/versionpress/versionpress/issues/766).

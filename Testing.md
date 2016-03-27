@@ -1,1 +1,0 @@
-Moved to [**Testing.md**](https://github.com/versionpress/versionpress/blob/master/docs/Testing.md), see [#766](https://github.com/versionpress/versionpress/issues/766).
