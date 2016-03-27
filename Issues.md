@@ -16,10 +16,10 @@ We use these labels to tag GitHub Issues of VersionPress:
 
 ### Issue type
 
- - `bug` - yes, that
- - `feature` - something new in a release
- - `improvement` - an improvement of an existing feature
- - `task` - e.g. to write a documentation; rarer than the previous types
+ - `bug` – yes, that
+ - `feature` – something new in a release
+ - `improvement` – an improvement of an existing feature
+ - `task` – e.g. to write a documentation; rarer than the previous types
 
 
 ### Priorities
@@ -40,19 +40,19 @@ Sizes are *not* priorities. There might be a high-priority issue that is easy to
 
 Blue-ish labels `in progress` and `in review` correspond to columns in overv.io and indicate the issue state.
 
-The two other columns - new issues and closed issues - are handled by GitHub's native open/closed states.
+The two other columns – new issues and closed issues – are handled by GitHub's native open/closed states.
 
 
 ### Scopes / components
 
-Component labels are prefixed `scope:` so that they are together and further down the alphabet :) We use these:
+Component labels are prefixed `scope:` so that they are together and further down the alphabet. We use these:
 
- - `scope:core` - the core of VersionPress, usually the PHP code of the plugin
- - `scope:gui` - the user interface ("frontend" project since VersionPress v2)
- - `scope:integrations` - integrations with various plugins, themes etc.
- - `scope:sync` - issues touching sync / workflows scenarios, e.g., WP-CLI commands etc.
- - `scope:tests` - automated tests
- - `scope:dev-infrastructure` - things like IDE settings, build scripts etc.
- - `scope:general` - usually coupled with an issue type `task`, such issues usually span more of our systems, not just this repo
+ - `scope:core` – the core of VersionPress, usually the PHP code of the plugin
+ - `scope:gui` – the user interface ("frontend" project since VersionPress v2)
+ - `scope:integrations` – integrations with various plugins, themes etc.
+ - `scope:sync` – issues touching sync / workflows scenarios, e.g., WP-CLI commands etc.
+ - `scope:tests` – automated tests
+ - `scope:dev-infrastructure` – things like IDE settings, build scripts etc.
+ - `scope:general` – usually coupled with an issue type `task`, such issues usually span more of our systems, not just this repo
 
 We also historically have labels like `scope:website`, `scope:docs`, `scope:blog` etc. but that should now be separate issues in their dedicated repositories.
