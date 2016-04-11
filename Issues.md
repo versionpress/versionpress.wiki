@@ -36,10 +36,11 @@ We generally use **[overv.io](https://overv.io/versionpress/versionpress/) for p
 
 Blue-ish labels mark various issue states. We use four issue states that are best visualized on the [overv.io board](https://overv.io/versionpress/versionpress/):
 
-1. **Open issues** don't have any label, they are just "Open" on GitHub. Nobody is working on them currently.
+1. **Open issues** don't have any label, they are just ![image](https://cloud.githubusercontent.com/assets/101152/14431557/7a5e3aa4-0006-11e6-9351-1fb26c036e50.png) on GitHub. Nobody is working on them currently. [![image](https://cloud.githubusercontent.com/assets/101152/14431477/2fc9724c-0006-11e6-91ac-4dbf763c97b8.png)](https://github.com/versionpress/versionpress/labels/discussion) label can be used when a decision decision needs to be made before coding starts.
 2. [![image](https://cloud.githubusercontent.com/assets/101152/14351402/5f382f30-fccf-11e5-8ae9-9ff772cb3658.png)](https://github.com/versionpress/versionpress/labels/in%20progress) marks issues that are being worked on.
 3. [![image](https://cloud.githubusercontent.com/assets/101152/14351428/81e72f90-fccf-11e5-807a-4944ee0631c9.png)](https://github.com/versionpress/versionpress/labels/in%20review) marks issues that are considered done by the assignee and are undergoing a review.
-4. **Closed issues** again have no label, they just use the "Closed" GitHub state. They are finished.
+4. **Closed issues** again have no label, they just use the ![image](https://cloud.githubusercontent.com/assets/101152/14431610/b0c9c2b6-0006-11e6-902e-85db13f9880f.png)
+ GitHub state. Won't fix issues are marked as [![image](https://cloud.githubusercontent.com/assets/101152/14431340/7b729ada-0005-11e6-9a88-569bc35b89b8.png)](https://github.com/versionpress/versionpress/labels/won't%20fix).
 
 
 ### Scopes (components)
@@ -62,3 +63,7 @@ We also historically have labels like `scope:website`, `scope:docs`, `scope:blog
 The effort is estimated using the `size:` labels using T-shirt-like sizes of L, M, S etc.
 
 Note: sizes are not priorities.
+
+### Other
+
+- [![image](https://cloud.githubusercontent.com/assets/101152/14431391/c2459624-0005-11e6-961b-0182c800d5d4.png)](https://github.com/versionpress/versionpress/labels/needs-migration) – such issues change the storage format and require proper migration between two VersionPress versions. (Currently, we do not have migrations which means that if a release contains one or more `needs-migration` issues, full deactivation and re-activation is required. See [#275](https://github.com/versionpress/versionpress/issues/275).)
