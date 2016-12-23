@@ -1,3 +1,5 @@
-Welcome to a (very brief) VersionPress wiki!
+About this repo:
 
-You'll find some meta-information about this repo here but everything about VersionPress itself is either in the main repo, e.g., the [dev setup](https://github.com/versionpress/versionpress/blob/master/docs/Dev-Setup.md) or [testing instructions](https://github.com/versionpress/versionpress/blob/master/docs/Testing.md), or in the [docs repo](https://github.com/versionpress/docs) which manages the public documentation.
+- [How we manage issues](https://github.com/versionpress/versionpress/wiki/Issues)
+- [Contributing](https://github.com/versionpress/versionpress/blob/master/CONTRIBUTING.md)
+- [Dev docs](https://github.com/versionpress/versionpress/tree/master/docs)
