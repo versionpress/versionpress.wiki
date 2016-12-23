@@ -1,13 +1,7 @@
-## Imported issues 1..522
+On this page:
 
-In the early days, we used JIRA and the Czech language to track the project (*bad* decision in retrospect :sweat_smile:), with the earliest issues not even up to the common standards as we were a team of two and discussed many things face to face.
-
-In October 2015, we decided to move to GitHub and take the project **history** with us, both on the repo level (no "initial commit" with thousands of lines of code) and the issues. The issues were not fun as we needed to write a migration script, fight the GitHub API limitations (e.g., dates cannot be set properly) and eventually translate the issues to English. But there's valuable information in there so we didn't want to throw that part of the project history away.
-
-Still, please consider **issues #1 through #522 "quick and dirty"** – the translation may be poor, the issues may not explain everything in detail, etc.
-
-For newer issues, we try to make them useful and high-quality; they are one of our key artifacts.
-
+- [Labels](#labels)
+- [About the imported issues 1..522](#imported-issues-1522)
 
 ## Labels
 
@@ -67,3 +61,13 @@ Note: sizes are not priorities.
 ### Other
 
 - [![image](https://cloud.githubusercontent.com/assets/101152/14431391/c2459624-0005-11e6-961b-0182c800d5d4.png)](https://github.com/versionpress/versionpress/labels/needs-migration) – such issues change the storage format and require proper migration between two VersionPress versions. (Currently, we do not have migrations which means that if a release contains one or more `needs-migration` issues, full deactivation and re-activation is required. See [#275](https://github.com/versionpress/versionpress/issues/275).)
+
+## Imported issues 1..522
+
+In the early days, we used JIRA and the Czech language to track the project (*bad* decision in retrospect :sweat_smile:), with the earliest issues not even up to the common standards as we were a team of two and discussed many things face to face.
+
+In October 2015, we decided to move to GitHub and take the project **history** with us, both on the repo level (no "initial commit" with thousands of lines of code) and the issues. The issues were not fun as we needed to write a migration script, fight the GitHub API limitations (e.g., dates cannot be set properly) and eventually translate the issues to English. But there's valuable information in there so we didn't want to throw that part of the project history away.
+
+Still, please consider **issues #1 through #522 "quick and dirty"** – the translation may be poor, the issues may not explain everything in detail, etc.
+
+For newer issues, we try to make them useful and high-quality; they are one of our key artifacts.
