@@ -59,6 +59,7 @@ Note: sizes are not priorities.
 ### Other
 
 - `needs-migration` – such issues change the storage format and require proper migration between two VersionPress versions. (Currently, we do not have migrations which means that if a release contains one or more `needs-migration` issues, full deactivation and re-activation is required. See [#275](https://github.com/versionpress/versionpress/issues/275).)
+- `WP 4.7` – compatibility with WordPress 4.7.
 
 
 ## Imported issues 1..522
